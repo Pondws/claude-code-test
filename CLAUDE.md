@@ -8,6 +8,8 @@ The application allows users to browse products, search and filter products, man
 
 The project is intended to be a professional portfolio project with clean UI, maintainable code, and scalable architecture.
 
+**Repository layout:** the storefront is the Next.js app in `web/` (run npm commands there). The repository root holds the existing Express + Prisma auth API. Next.js in `web/` is version 16: read `web/AGENTS.md` and the bundled docs before using Next APIs.
+
 ## 2. Tech Stack
 
 - Next.js (App Router)

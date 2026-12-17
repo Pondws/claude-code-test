@@ -2,6 +2,10 @@
 
 Production-ready authentication API built with **Express 5**, **Prisma 7**, **PostgreSQL** and **TypeScript**.
 
+## Storefront
+
+The e-commerce frontend lives in [`web/`](web/) (Next.js, Tailwind CSS, shadcn/ui). See [`web/README.md`](web/README.md) and [`docs/`](docs/).
+
 ## Features
 
 - Email + password registration and login
