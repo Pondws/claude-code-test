@@ -24,7 +24,7 @@ The storefront uses a mock catalog for now (`web/src/lib/data/catalog.ts`). Logi
 | --- | --- |
 | Foundation (tokens, layout, header, footer, 404) | Done |
 | Home | Done |
-| Product listing | Planned |
+| Product listing | Done |
 | Product detail | Planned |
 | Cart | Planned |
 | Checkout | Planned |

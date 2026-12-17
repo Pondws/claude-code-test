@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProductPrice } from "@/components/product/product-price";
 import { Badge } from "@/components/ui/badge";
 import type { Product } from "@/lib/types";
+import { isOnSale } from "@/lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -14,8 +15,7 @@ interface ProductCardProps {
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const image = product.images[0];
   const soldOut = product.stock === 0;
-  const onSale =
-    product.compareAtPrice !== undefined && product.compareAtPrice > product.price;
+  const onSale = isOnSale(product);
 
   return (
     <article className="group relative flex flex-col gap-3">

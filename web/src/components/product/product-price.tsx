@@ -1,4 +1,4 @@
-import { cn, formatPrice } from "@/lib/utils";
+import { cn, formatPrice, isOnSale } from "@/lib/utils";
 
 interface ProductPriceProps {
   price: number;
@@ -7,7 +7,7 @@ interface ProductPriceProps {
 }
 
 export function ProductPrice({ price, compareAtPrice, className }: ProductPriceProps) {
-  const onSale = compareAtPrice !== undefined && compareAtPrice > price;
+  const onSale = isOnSale({ price, compareAtPrice });
 
   return (
     <p className={cn("flex items-baseline gap-2 text-sm", className)}>
@@ -15,7 +15,7 @@ export function ProductPrice({ price, compareAtPrice, className }: ProductPriceP
         {onSale && <span className="sr-only">Sale price </span>}
         {formatPrice(price)}
       </span>
-      {onSale && (
+      {onSale && compareAtPrice !== undefined && (
         <s className="text-muted-foreground">
           <span className="sr-only">Original price </span>
           {formatPrice(compareAtPrice)}

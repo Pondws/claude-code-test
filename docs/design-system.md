@@ -31,7 +31,8 @@ Geist Sans (via `next/font`). Headings `font-semibold tracking-tight`:
 
 - `container-page` utility: `max-w-7xl`, padding `px-4 sm:px-6 lg:px-8`.
 - Section rhythm: `py-12 lg:py-16`.
-- Product grid: 2 columns → `sm:` 3 → `lg:` 4.
+- Product grid: 2 columns → `sm:` 3 → `lg:` 4 (`layout="full"`), or 3 at most beside the listing sidebar (`layout="sidebar"`).
+- Listing: `14rem` filter sidebar from `lg:`; filters move into a left sheet below that.
 - Product images 4:5, category images 1:1, hero 6:5.
 
 ## Interaction
@@ -44,10 +45,16 @@ Geist Sans (via `next/font`). Headings `font-semibold tracking-tight`:
 
 | Component | Path |
 | --- | --- |
-| Button, Badge, Sheet (shadcn/ui) | `web/src/components/ui/` |
+| Button, Badge, Sheet, Skeleton (shadcn/ui) | `web/src/components/ui/` |
+| Breadcrumb, Pagination | `web/src/components/` |
+| ProductListing, FilterPanel, MobileFilters, SearchInput, SortSelect, ActiveFilters, ListingEmptyState, ProductListingSkeleton | `web/src/components/listing/` |
 | SiteHeader, MobileNav, SiteFooter | `web/src/components/layout/` |
 | ProductCard, ProductGrid, ProductPrice | `web/src/components/product/` |
 | Hero, BenefitsStrip, CategoryGrid, ProductSection, PromoBanner, SectionHeader | `web/src/components/home/` |
+
+## Form controls
+
+Search and sort use native `<input>` and `<select>` styled to match buttons (`h-10`, `border`, `rounded-md`, same focus ring). Filters use native checkboxes and radios with `accent-primary`: they are accessible and need no extra JavaScript.
 
 ## Imagery
 

@@ -1,4 +1,6 @@
-export type CategorySlug = "clothing" | "bags" | "home" | "accessories";
+export const CATEGORY_SLUGS = ["clothing", "bags", "home", "accessories"] as const;
+
+export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
 
 export interface Category {
   slug: CategorySlug;
